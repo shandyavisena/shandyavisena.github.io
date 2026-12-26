@@ -98,6 +98,7 @@ document.querySelectorAll('.publication-panel').forEach(panel=>{
     tracks.forEach(track => track.hidden = track !== active);
     title.textContent = choice.querySelector('strong').textContent;
     go(0, true);
+    active.querySelectorAll("img").forEach((img,k)=>{if(k<3)img.loading="eager"});
   }));
   tracks.forEach(track => {
     track.addEventListener('scroll', () => {
@@ -115,18 +116,19 @@ document.querySelectorAll('.publication-panel').forEach(panel=>{
   prev.addEventListener('click', () => go(index - 1));
   next.addEventListener('click', () => go(index + 1));
   enlarge.addEventListener('click', () => {
-    const page = index;
+    update();const page = index;
     cancelAnimationFrame(frame);dialogMount.appendChild(reader);
     dialog.showModal();
     go(page,true);
   });
-  dialog.querySelector('.publication-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
-    if(dialog.open)return;cancelAnimationFrame(frame);
+  function restore() {
+    if(dialog.open || reader.parentElement===mount)return;cancelAnimationFrame(frame);
     const page = index;
     mount.appendChild(reader);
     go(page,true);enlarge.focus({preventScroll:true});
-  });
+  }
+  dialog.querySelector('.publication-close').addEventListener('click', () => {update();dialog.close();restore()});
+  dialog.addEventListener('close',restore);
   let lastWidth = 0;
   if ('ResizeObserver' in window) new ResizeObserver(() => {
     const width = active.clientWidth;
