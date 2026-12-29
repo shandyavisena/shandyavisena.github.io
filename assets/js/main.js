@@ -166,3 +166,46 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
  if(s?.getAttribute('aria-expanded')==='false')s.click();
 }));
 revealSection();
+
+/* Reveal each block once. The page remains visible without animation support. */
+(() => {
+  if (!window.IntersectionObserver || !Element.prototype.animate || !window.matchMedia) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches) return;
+  const running = new Set();
+  const observer = new IntersectionObserver(entries => {
+    let order = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !entry.boundingClientRect.height) continue;
+      const el = entry.target;
+      observer.unobserve(el);
+      if (reduced.matches || el.matches(':focus-within, :target') || entry.boundingClientRect.top < 0) continue;
+      const distance = innerWidth <= 700 ? 12 : 20;
+      const animation = el.animate([
+        { opacity: 0.18, transform: 'translateY(' + distance + 'px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], {
+        duration: 460, delay: Math.min(order++, 3) * 55,
+        easing: 'cubic-bezier(.2,.72,.22,1)', fill: 'backwards'
+      });
+      running.add(animation);
+      animation.onfinish = animation.oncancel = () => running.delete(animation);
+    }
+  });
+  const targets = [
+    '.metrics', '.section-switch', '#body-about > *', '.timeline-item',
+    '#body-projects > *', '.diagnosis', '.skill-block', '.publication-panel',
+    '.education-panel', '.certifications-panel', '.cert-gallery', '.contact-inner'
+  ];
+  document.querySelectorAll(targets.join(',')).forEach(el => {
+    const box = el.getBoundingClientRect();
+    if (!box.height || box.top >= innerHeight) observer.observe(el);
+  });
+  const stop = () => {
+    if (!reduced.matches) return;
+    observer.disconnect();
+    running.forEach(animation => animation.cancel());
+  };
+  if (reduced.addEventListener) reduced.addEventListener('change', stop);
+  else reduced.addListener(stop);
+})();
