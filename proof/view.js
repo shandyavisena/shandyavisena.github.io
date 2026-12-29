@@ -1,13 +1,13 @@
 (()=>{
 const q=s=>document.querySelector(s),box=q('#sheet'),canvas=q('#sheet .canvas'),pic=q('#scan'),lang=()=>document.documentElement.lang==='id'?'id':'en',t=(a,b)=>lang()==='id'?b:a;
 let page,key,start;
-function link(){q('#paperlink').href='proof/article-'+lang()+'.pdf';q('#paperlink').download='Avisena-Quadrotor-'+lang().toUpperCase()+'.pdf'}
+function link(){q('#paperlink').href='https://shandyavisena-portofolio-site.acuteprawn34.chatgpt.site/proof/article-'+lang()+'.pdf';q('#paperlink').download='Avisena-Quadrotor-'+lang().toUpperCase()+'.pdf'}
 new MutationObserver(link).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});link();
 function zoom(on){canvas.classList.toggle('large',on);canvas.scrollTo(0,0);q('#size').textContent=on?t('Fit','Pas'):t('Zoom +','Perbesar +')}
 function show(){
  const paper=key==='paper',name=paper?t('AVITEC · English translation','AVITEC · Naskah asli'):q('[data-show="'+key+'"] strong').textContent;
  q('#sheetname').textContent=name;
- pic.src='proof/'+(paper?lang()+'-'+String(page).padStart(2,'0'):key)+'.webp';
+ pic.src='https://shandyavisena-portofolio-site.acuteprawn34.chatgpt.site/proof/'+(paper?lang()+'-'+String(page).padStart(2,'0'):key)+'.webp';
  pic.alt=name+(paper?' · '+page:'');q('#sheet a').href=paper?q('#paperlink').href:pic.src;
  for(const el of box.querySelectorAll('#prev,#next,output'))el.hidden=!paper;
  q('#prev').disabled=page===1;q('#next').disabled=page===16;

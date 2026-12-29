@@ -1,0 +1,26 @@
+#acs880{scroll-margin-top:86px}
+.diagnosis{border:1px solid #ccdce5;border-radius:12px;background:white;overflow:hidden;color:#142d44}
+.diagnosis header,.rc-main{padding:clamp(18px,3vw,36px)}
+.diagnosis header{background:#101f33;color:white}
+.rc-tag,.diagnosis footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font:500 12px/1.5 var(--mono);color:#b5edcf}
+.diagnosis h2{font:800 clamp(24px,3vw,37px)/1.2 var(--sans);letter-spacing:-.03em;margin:17px 0 0;color:inherit}
+.diagnosis p{font:400 16px/1.65 var(--sans);margin:8px 0 0;max-width:82ch;color:#354e62}
+.diagnosis header p{color:#e2edf4}
+.diagnosis h3{font:800 19px/1.3 var(--sans);margin:0;color:#122c45}
+.rc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:22px 0}
+.rc-pair>div,.rc-result{background:#eef4fa;border-radius:8px;padding:18px;border-top:3px solid #316188}
+.rc-pair>div:first-child{border-color:#b96226;background:#fff6eb}
+.rc-pair b{font:700 15px var(--sans)}
+.rc-pair strong{display:block;font:600 27px/1.4 var(--mono);margin:8px 0 0}
+.rc-pair small{color:#466074;font:500 13px/1.4 var(--sans)}
+.rc-result{margin:22px 0;background:#eaf7f1;border-color:#177659}
+.diagnosis footer{color:#47647c;padding:0;background:none}
+.diagnosis footer button{padding:12px 15px;border-radius:6px;background:#122c45;color:white;border:0;font:700 14px var(--sans);cursor:pointer}
+@media(max-width:660px){.rc-pair{grid-template-columns:1fr}.diagnosis p{font-size:15px}.rc-tag{font-size:11px}}
+@media print{
+@page{size:A4;margin:15mm}
+body:has(#acs880) :is(.topbar,main>section:not(#acs880),.section-switch,footer:not(.diagnosis footer),.diagnosis button,dialog){display:none!important}
+body,body .site-shell,body main,body #acs880{display:block!important;background:white!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important}
+.diagnosis header,.diagnosis header p,.rc-tag{background:white;color:#142d44}
+.diagnosis header,.rc-main{padding:16px}.diagnosis p{font-size:11pt;line-height:1.45}.rc-pair{grid-template-columns:1fr 1fr}.diagnosis h2{font-size:21pt}
+}
