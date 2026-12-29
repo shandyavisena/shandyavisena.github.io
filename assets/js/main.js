@@ -139,9 +139,14 @@ document.querySelectorAll('.publication-panel').forEach(panel=>{
 (()=>{
  const stage=document.querySelector('.atom-stage'), scenes=[...stage.querySelectorAll('.scene')], reduced=matchMedia('(prefers-reduced-motion: reduce)');
  if(reduced.matches)stage.querySelector('.atom-motion').click();
+ if ('IntersectionObserver' in window) {
+   new IntersectionObserver(([entry]) => {
+     stage.classList.toggle('offscreen', !entry.isIntersecting);
+   }).observe(stage);
+ }
  let i=0;
  setInterval(()=>{
-   if(document.hidden||stage.classList.contains('is-paused'))return;
+   if(document.hidden||stage.classList.contains('offscreen')||stage.classList.contains('is-paused'))return;
    scenes[i].classList.remove('show');i=(i+1)%scenes.length;scenes[i].classList.add('show')
  },7500);
 })();
@@ -149,9 +154,6 @@ document.querySelectorAll('.section-switch').forEach(button=>{
  const body=document.getElementById(button.getAttribute('aria-controls'));
  const setOpen=open=>{body.hidden=!open;button.setAttribute('aria-expanded',String(open))};
  button.onclick=()=>setOpen(body.hidden);
- let start;
- button.addEventListener('touchstart',e=>{start=e.touches[0].clientY},{passive:true});
- button.addEventListener('touchend',e=>{const dy=e.changedTouches[0].clientY-start;if(Math.abs(dy)>38){if(e.cancelable)e.preventDefault();setOpen(dy>0)}},{passive:false});
  document.querySelectorAll('a[href="#'+button.parentElement.id+'"]').forEach(link=>link.addEventListener('click',()=>setOpen(true)));
 });
 function revealSection(){
@@ -180,12 +182,13 @@ revealSection();
       const el = entry.target;
       observer.unobserve(el);
       if (reduced.matches || el.matches(':focus-within, :target') || entry.boundingClientRect.top < 0) continue;
-      const distance = innerWidth <= 700 ? 12 : 20;
+      const mobile = innerWidth <= 700;
+      const distance = mobile ? 9 : 20;
       const animation = el.animate([
-        { opacity: 0.18, transform: 'translateY(' + distance + 'px)' },
+        { opacity: mobile ? 0.38 : 0.18, transform: 'translateY(' + distance + 'px)' },
         { opacity: 1, transform: 'translateY(0)' }
       ], {
-        duration: 460, delay: Math.min(order++, 3) * 55,
+        duration: mobile ? 340 : 460, delay: Math.min(order++, mobile ? 1 : 3) * (mobile ? 35 : 55),
         easing: 'cubic-bezier(.2,.72,.22,1)', fill: 'backwards'
       });
       running.add(animation);
