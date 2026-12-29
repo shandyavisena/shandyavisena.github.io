@@ -229,7 +229,7 @@ body:has(.publication-dialog[open]){overflow:hidden}
 .principles-row p{font-size:.86rem;line-height:1.55}
 .content-section,.contact-section{padding-block:24px}
 .section-switch,.project-card details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:15px 22px;background:linear-gradient(103deg,#0e1c30 0%,#1b334e 54%,#536e87 100%);color:white;border:0;border-radius:5px;cursor:pointer;list-style:none;font:500 clamp(.92rem,1.28vw,1.12rem) var(--mono);letter-spacing:.065em;text-align:left;position:relative;z-index:1}
-.section-switch{touch-action:pan-x}
+.section-switch{touch-action:manipulation}
 .section-switch:after,.project-card details>summary:after{content:"−";font:24px/1 var(--mono);color:white}
 .section-switch[aria-expanded=true]:after,.project-card details[open]>summary:after{content:"+"}
 .fold-body{padding:30px 0 35px;min-width:0}
@@ -433,3 +433,19 @@ html[lang=id] .section-switch[aria-expanded=false]:after{content:'Detail (+)'}
 .publication-panel .publication-dialog{width:min(100vw,760px);max-height:100dvh}
 .publication-dialog .publication-reader{max-width:100%;min-width:0}
 }
+
+@media(max-width:480px){
+  .topbar{background:#101b2b;backdrop-filter:none;gap:4px;padding-block:7px 4px}
+  .topbar .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px}
+  .topbar .nav a{justify-content:center;min-height:34px;font:600 12px/1.25 var(--sans);letter-spacing:0;text-transform:none}
+  html{scroll-padding-top:134px}
+  .section-switch{font-size:13px}
+  .section-switch:after,.section-switch[aria-expanded=true]:after{font-size:12px}
+  .xp .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xp .categories button{min-height:44px;padding:8px 4px;font-size:13px}
+  .xp .categories button:first-child{grid-column:1/-1}
+  .xp .xp-view{margin-inline:0}
+  .xp .xp-buttons button{min-height:44px}
+}
+@media(max-width:480px) and (max-height:600px){.topbar{position:relative}html{scroll-padding-top:12px}}
+.atom-stage.offscreen *{animation-play-state:paused!important}
