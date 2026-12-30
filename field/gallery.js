@@ -8,6 +8,16 @@ const sen=[
 ['20230420_140519','Coal handling area','Area penanganan batu bara']
 ].map(([id,...rest])=>['https://shandyavisena-portofolio-site.acuteprawn34.chatgpt.site/field/'+id+'.webp',...rest]);
 const modal=document.querySelector('#xp-modal'),id=()=>document.documentElement.lang==='id',en=(a,b)=>id()?b:a;
+const tests=[["panel","Testing an LV distribution panel at the circuit breakers","Pengujian pada MCB di panel distribusi tegangan rendah"],["voltage","AC voltage · Fluke 117 · 223.0 V","Tegangan AC · Fluke 117 · 223,0 V"],["rcd","RCD trip time · Kyoritsu 5406A · 17 ms","Waktu trip RCD · Kyoritsu 5406A · 17 ms"],["earth","Earth resistance · KEW 4105A · 2.24 Ω","Tahanan pembumian · KEW 4105A · 2,24 Ω"],["counter","ERITECH lightning event counter · 000000","Penghitung sambaran petir ERITECH · 000000"]].map(([key,...labels])=>['field/sen-'+key+'.webp',...labels]);
+sen.push(...tests);
+tests.forEach(([src,english,indonesian])=>{
+ const button=document.createElement('button'),photo=new Image();
+ button.type='button';photo.loading='lazy';photo.src=src;
+ const label=()=>{photo.alt=en(english,indonesian);button.title=photo.alt};
+ label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ button.append(photo);document.querySelector('.sen-tests').append(button);
+ button.onclick=()=>{modal.querySelector('img').src=src;modal.querySelector('img').alt=modal.querySelector('p').textContent=photo.alt;modal.showModal()};
+});
 modal.querySelector('button').onclick=()=>modal.close();
 document.querySelectorAll('#experience .xp').forEach((el,i)=>{
  const q=s=>el.querySelector(s),det=q('details'),frame=q('.xp-frame'),imgs=[...frame.querySelectorAll('img')],play=q('.xp-play');
