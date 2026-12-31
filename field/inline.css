@@ -44,3 +44,6 @@
 .hero .atom-visual .profile-facts .location-line{display:grid;grid-template-columns:8px minmax(0,1fr);gap:10px;width:auto;max-width:none;max-inline-size:none;text-align:left;margin:0;font-weight:500;line-height:1.55;text-wrap:pretty}
 .hero .atom-visual .profile-facts .location-line::before{margin:calc(.775em - 4px) 0 0}
 @media(max-width:800px){.hero .atom-visual .profile-facts{max-width:100%;margin-top:26px}}
+
+.credential-summary{display:grid;align-content:start;gap:6px;padding:15px;background:#f4f7fa;border-radius:5px;color:#19364a;font:500 14px/1.45 var(--sans)}
+.credential-summary small{color:#435c70}
