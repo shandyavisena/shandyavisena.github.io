@@ -1,5 +1,5 @@
 (()=>{
- const rows=document.querySelectorAll('#experience .xp>details');
+ const rows=document.querySelectorAll('#experience .xp details');
  for(const row of rows){
   row.addEventListener('toggle',()=>{
    if(!row.open)row.querySelectorAll('video').forEach(video=>video.pause());
@@ -14,7 +14,7 @@
   if(row&&row.closest('#experience, #measurements')){
    const button=row.closest('main>section').querySelector('.section-switch');
    if(button?.getAttribute('aria-expanded')==='false')button.click();
-   row.open=true;
+   for(let d=row;d;d=d.parentElement?.closest("details"))d.open=true;
    requestAnimationFrame(()=>row.scrollIntoView({block:'start',behavior:'instant'}));
   }else if(id==='about')window.scrollTo(0,0);
  }

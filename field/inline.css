@@ -4,11 +4,11 @@
 .language-info span{font:500 11px/1.5 var(--mono);letter-spacing:.14em;color:var(--lime);text-transform:uppercase}
 .language-info strong{font:600 14px/1.5 var(--sans);text-wrap:balance}
 @media(min-width:801px){.hero .atom-visual .location-line{font-size:clamp(10px,1.08vw,16px);max-width:111%;text-align:center}.hero .atom-visual{align-self:center}}
-.xp>details>summary{min-height:50px;line-height:1.45;text-align:left}
-.xp>details[open]>summary{color:#0e5b5d;background:#eff7f6}
-.xp>details>summary:focus-visible{outline:2px solid #237886;outline-offset:2px}
-.xp>details>summary:after{font:600 15px var(--mono)}
-.xp>details>.publication-panel,.xp .diagnosis,.sen-note{margin:14px 0 20px}
+.xp details>summary{min-height:50px;line-height:1.45;text-align:left}
+.xp details[open]>summary{color:#0e5b5d;background:#eff7f6}
+.xp details>summary:focus-visible{outline:2px solid #237886;outline-offset:2px}
+.xp details>summary:after{font:600 15px var(--mono)}
+.xp details>.publication-panel,.xp .diagnosis,.sen-note{margin:14px 0 20px}
 .xp .publication-panel{min-width:0;max-width:100%;padding:clamp(12px,2vw,26px)}
 .xp .diagnosis h3,.xp .sen-note h3{font:750 18px/1.35 var(--sans);letter-spacing:-.02em}
 .sen-note{display:grid;grid-template-columns:1fr 1fr;gap:20px;color:#374d60;padding:20px;background:#f3f7fa;border-radius:8px}
@@ -38,3 +38,9 @@
  body:has(#acs880) main>section#experience,body:has(#acs880) :is(#body-experience,.timeline,.timeline-item:has(#acs880),.xp:has(#acs880),#acs880){display:block!important;padding:0!important;margin:0!important;border:none!important;width:100%!important;box-shadow:none!important}
  #experience .timeline-item:not(:has(#acs880)),#experience .timeline-item>:not(.xp),#experience .xp>:not(#acs880),#acs880>summary,.metrics,.site-shell>footer{display:none!important}
 }
+.xp summary[data-order]::before{content:attr(data-order);font:600 13px var(--mono);color:#296667}
+.xp summary[data-order]>span{flex:1;min-width:0}
+.xp .kc-items{border-left:2px solid #d2e4e5;padding-left:clamp(8px,2vw,24px)}
+.xp .kc-items>details:not([open])>summary::after{content:"(+)"}
+.xp .kc-items>details>summary{gap:9px}
+#ropeq p{font:400 15px/1.65 var(--sans);margin:15px 0 22px;color:#374d60}
